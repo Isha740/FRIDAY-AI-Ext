@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friday AI — Phone Approval</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <h1>Friday Approve</h1>
+        <span id="pair-badge" class="badge">Not Paired</span>
+      </header>
+
+      <section id="pairing-card" class="card">
+        <h2>Pair This Phone</h2>
+        <p>Scan the QR code from the Friday browser extension, or paste a pairing token below.</p>
+        <input id="backend-input" type="url" placeholder="Backend URL (http://localhost:8787)" />
+        <input id="pair-token-input" type="text" placeholder="Pairing token" />
+        <input id="phone-name-input" type="text" value="My Phone" placeholder="Device label" />
+        <button id="pair-btn" class="btn btn-primary">Pair Phone Device</button>
+        <p id="pair-status" class="status"></p>
+      </section>
+
+      <section id="alerts-card" class="card alert-card hidden">
+        <h2>Security Alerts</h2>
+        <ul id="alerts-list"></ul>
+      </section>
+
+      <section id="approvals-card" class="card hidden">
+        <div class="row-between">
+          <h2>Pending High/Critical Approvals</h2>
+          <button id="refresh-btn" class="btn btn-secondary">Refresh</button>
+        </div>
+        <div id="approvals-list" class="approvals-list"></div>
+      </section>
+
+      <section id="kill-card" class="card danger-card hidden">
+        <h2>Emergency Kill Switch</h2>
+        <p>Immediately revokes all browser sessions, OAuth tokens, and device bindings.</p>
+        <button id="kill-switch-btn" class="btn btn-danger">Activate Kill Switch</button>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

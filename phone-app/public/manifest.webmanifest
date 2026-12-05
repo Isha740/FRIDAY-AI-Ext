@@ -1,0 +1,9 @@
+{
+  "name": "Friday AI Phone Approver",
+  "short_name": "Friday Approve",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "description": "Separate-device biometric/passkey approval app and emergency kill switch for Friday AI."
+}

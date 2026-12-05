@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b1120;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.shell { max-width: 520px; margin: 0 auto; padding: 18px 14px 48px; display: flex; flex-direction: column; gap: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.top h1 { margin: 0; font-size: 20px; }
+.badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #334155; }
+.badge.paired { background: #065f46; color: #d1fae5; }
+.card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h2 { margin: 0; font-size: 16px; }
+.card p { margin: 0; font-size: 13px; color: #94a3b8; }
+input { background: #1e293b; border: 1px solid #334155; color: #f8fafc; border-radius: 8px; padding: 10px; font-size: 14px; }
+.btn { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 600; cursor: pointer; font-size: 14px; }
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-secondary { background: #334155; color: #f8fafc; }
+.btn-success { background: #10b981; color: #052e16; }
+.btn-danger { background: #ef4444; color: #fff; }
+.row-between { display: flex; justify-content: space-between; align-items: center; }
+.approvals-list { display: flex; flex-direction: column; gap: 10px; }
+.approval-item { background: #1e293b; border: 1px solid #475569; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.approval-actions { display: flex; gap: 8px; }
+.approval-actions .btn { flex: 1; }
+.alert-card { border-color: #b45309; }
+.danger-card { border-color: #7f1d1d; }
+.status { font-size: 13px; color: #38bdf8; }
+.hidden { display: none; }

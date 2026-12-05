@@ -1,0 +1,9 @@
+{
+  "name": "com.friday.ai.host",
+  "description": "Friday AI Local Native Messaging Host (sandboxed allowlist file manager)",
+  "path": "C:\\Program Files\\FridayAI\\friday-native-host.cmd",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://REPLACE_WITH_EXTENSION_ID/"
+  ]
+}
