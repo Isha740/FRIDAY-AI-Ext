@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friday AI</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Friday AI</h1>
+          <span id="state-badge" class="badge badge-locked">LOCKED</span>
+        </div>
+        <div class="header-actions">
+          <button id="mute-btn" class="icon-btn" title="Mute voice output">🔊</button>
+          <button id="settings-btn" class="icon-btn" title="Open settings & onboarding">⚙️</button>
+        </div>
+      </header>
+
+      <section id="captions-box" class="captions" aria-live="polite">
+        Friday is locked. Unlock with your passkey to start.
+      </section>
+
+      <!-- LOCKED VIEW -->
+      <section id="locked-view" class="panel">
+        <button id="unlock-passkey-btn" class="btn btn-primary">Unlock with Passkey</button>
+        <details class="recovery-details">
+          <summary>Use a single-use recovery code</summary>
+          <div class="row">
+            <input id="recovery-code-input" type="text" placeholder="XXXXX-XXXXX" />
+            <button id="recovery-unlock-btn" class="btn btn-secondary">Unlock</button>
+          </div>
+        </details>
+        <button id="open-onboarding-btn" class="btn btn-ghost">First-time Setup / Onboarding</button>
+      </section>
+
+      <!-- UNLOCKED VIEW -->
+      <section id="unlocked-view" class="panel hidden">
+        <div class="listening-bar">
+          <span id="mic-indicator" class="mic-dot"></span>
+          <span id="session-timer">Session active</span>
+        </div>
+
+        <form id="command-form" class="command-form">
+          <input
+            id="command-input"
+            type="text"
+            placeholder='Say "Hey Friday..." or type a command'
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+
+        <!-- CONFIRMATION CARD -->
+        <div id="confirm-card" class="confirm-card hidden">
+          <div class="confirm-header">
+            <strong id="confirm-title"></strong>
+            <span id="confirm-risk" class="risk-pill"></span>
+          </div>
+          <p id="confirm-spoken"></p>
+          <ul id="confirm-fields" class="confirm-fields"></ul>
+          <div id="challenge-box" class="challenge-box hidden">
+            <label for="challenge-input">Say/enter challenge phrase: <strong id="challenge-phrase"></strong></label>
+            <input id="challenge-input" type="text" placeholder="Type or speak challenge words" />
+          </div>
+          <div class="row">
+            <button id="confirm-btn" class="btn btn-success">Confirm & Tap</button>
+            <button id="decline-btn" class="btn btn-secondary">Decline</button>
+          </div>
+        </div>
+
+        <!-- PHONE APPROVAL WAITING -->
+        <div id="approval-box" class="approval-box hidden">
+          <p>Waiting for approval on your paired phone...</p>
+          <button id="check-approval-btn" class="btn btn-secondary">Check Approval Status</button>
+        </div>
+
+        <!-- LOCK CONTROLS -->
+        <div class="row lock-controls">
+          <button id="lock-now-btn" class="btn btn-danger">Lock Friday</button>
+          <button id="complete-lock-btn" class="btn btn-warning">Complete & Lock</button>
+        </div>
+
+        <!-- HISTORY & UNDO -->
+        <section class="history-section">
+          <h2>Recent Tasks</h2>
+          <ul id="history-list" class="history-list"></ul>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
