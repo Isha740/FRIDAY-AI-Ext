@@ -1,0 +1,45 @@
+{
+  "name": "friday-ai-ext",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Friday AI — Secure, voice-first cross-browser AI assistant extension with passkey auth, speaker verification, phone approval PWA, native host, and Fastify backend.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "backend",
+    "extension",
+    "phone-app",
+    "native-host"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs --browser=chrome",
+    "build:edge": "node scripts/build.mjs --browser=edge",
+    "build:brave": "node scripts/build.mjs --browser=brave",
+    "build:opera": "node scripts/build.mjs --browser=opera",
+    "build:firefox": "node scripts/build.mjs --browser=firefox",
+    "build:all-browsers": "node scripts/build.mjs --all-browsers",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:phone": "npm --workspace=phone-app run dev",
+    "dev:extension": "npm --workspace=extension run dev",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "release": "node scripts/release.mjs",
+    "db:migrate": "npm --workspace=backend run db:migrate",
+    "lint:secrets": "node scripts/check-secrets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

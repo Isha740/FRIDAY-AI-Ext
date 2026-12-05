@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: friday
+      POSTGRES_PASSWORD: friday_dev_password
+      POSTGRES_DB: friday_ai
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U friday -d friday_ai']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      PORT: 8787
+      HOST: 0.0.0.0
+      DATABASE_URL: postgresql://friday:friday_dev_password@postgres:5432/friday_ai
+      REDIS_URL: redis://redis:6379
+    ports:
+      - '8787:8787'
+
+  phone-app:
+    build:
+      context: .
+      dockerfile: phone-app/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '5174:80'
+
+volumes:
+  postgres_data:
+  redis_data:
