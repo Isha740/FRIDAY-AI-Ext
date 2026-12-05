@@ -1,0 +1,50 @@
+name: Friday AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, Unit & Security Tests, Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint:secrets
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - name: Dependency vulnerability check
+        run: npm audit --audit-level=high || true
+
+  cross-browser-matrix:
+    name: Build Extension (${{ matrix.browser }})
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chrome, edge, brave, opera, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build:${{ matrix.browser }}
+      - name: Verify emitted MV3 manifest
+        run: node -e "const m = require('./extension/dist-browsers/${{ matrix.browser }}/manifest.json'); if (m.manifest_version !== 3) process.exit(1); console.log('Verified', '${{ matrix.browser }}', m.permissions);"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: friday-extension-${{ matrix.browser }}
+          path: extension/dist-browsers/${{ matrix.browser }}

@@ -1,0 +1,35 @@
+name: Friday AI Signed Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint:secrets
+      - run: npm run build:all-browsers
+      - run: npm test
+      - run: npm run release
+      - name: Package browser zips
+        run: |
+          mkdir -p dist/zips
+          for b in chrome edge brave opera firefox; do
+            (cd extension/dist-browsers/$b && zip -r ../../../dist/zips/friday-ai-$b.zip .)
+          done
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/zips/*.zip
+            dist/releases/*/SHA256SUMS.txt
