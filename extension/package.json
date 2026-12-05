@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@friday/shared": "*",
+    "@friday/shared": "0.1.0",
     "dexie": "^4.0.11",
     "onnxruntime-web": "^1.21.0",
     "webextension-polyfill": "^0.12.0"

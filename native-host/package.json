@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@friday/shared": "*"
+    "@friday/shared": "0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.8.3"

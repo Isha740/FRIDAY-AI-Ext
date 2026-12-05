@@ -205,7 +205,7 @@ el.recoveryBtn.onclick = async () => {
   await refreshHistory();
 };
 
-el.openOnboardingBtn.onclick = () => void browser.runtime.openOptionsPage();
+el.onboardingBtn.onclick = () => void browser.runtime.openOptionsPage();
 el.settingsBtn.onclick = () => void browser.runtime.openOptionsPage();
 
 el.muteBtn.onclick = async () => {
